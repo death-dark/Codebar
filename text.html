@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول الصور إلى باركود</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        
+        .upload-box {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .upload-box:hover {
+            border-color: #666;
+        }
+        
+        #fileInput {
+            display: none;
+        }
+        
+        #preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .output-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            min-height: 100px;
+        }
+        
+        /* أضف أنماطك هنا */
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>رفع الصور</h1>
+        
+        <div class="upload-box" id="dropZone">
+            <p>انقر أو اسحب الصورة هنا</p>
+            <input type="file" id="fileInput" accept="image/*">
+            <img id="preview" alt="معاينة">
+        </div>
+        
+        <div class="output-section" id="output">
+            <!-- النتيجة تظهر هنا -->
+        </div>
+    </div>
+
+    <script>
+        // العناصر
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const output = document.getElementById('output');
+
+        // الأحداث
+        dropZone.addEventListener('click', () => fileInput.click());
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#666';
+        });
+        
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.style.borderColor = '#ccc';
+        });
+        
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#ccc';
+            const file = e.dataTransfer.files[0];
+            if (file) handleImage(file);
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) handleImage(file);
+        });
+
+        // معالجة الصورة
+        function handleImage(file) {
+            // عرض المعاينة
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                
+                // <-- أضف كود التوليد هنا
+                console.log('جاهز للتوليد:', e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // <-- أضف دوالك هنا
+
+    </script>
+</body>
+</html>
